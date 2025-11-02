@@ -1,0 +1,111 @@
+ CONCEITO GERAL DE ANIMAÇÃO DE ÍCONES
+
+A ideia é que cada ícone represente uma emoção ou feitiço, parte do tema mágico do site.
+Nada de pulinhos simples ou emojis — aqui falamos de microanimações vetoriais elegantes, criadas em SVG ou Lottie (After Effects + Bodymovin), com movimentos precisos e expressivos.
+
+Os ícones serão a ponte entre o conteúdo e a magia: pequenos portais visuais que se movem como se tivessem alma.
+
+⸻
+
+⚙️ ESTILO VISUAL
+
+Forma: ícones minimalistas, com linhas finas e suaves, e bordas levemente brilhantes.
+Cores: tons de azul-claro, lilás e dourado discreto, combinando com o resto do design.
+Sombra: sombras difusas e translúcidas, como um reflexo de luz mágica sobre vidro.
+Brilho dinâmico: leve animação de “respiração luminosa” — uma oscilação suave no brilho (feito com keyframes em CSS ou Lottie).
+
+Cada ícone pode ser desenhado com traços vetoriais e preenchimentos translúcidos, para permitir animações de traçado (stroke-dashoffset e stroke-dasharray em SVG).
+
+⸻
+
+🪄 ANIMAÇÕES INDIVIDUAIS
+
+1. Ícone de Início
+
+Forma: uma pequena estrela dentro de um círculo mágico.
+Animação: ao carregar a página, o círculo se traça sozinho (efeito de linha sendo desenhada) e a estrela gira lentamente no centro.
+Interação (hover): o círculo brilha e partículas finas se expandem e desaparecem, simulando energia mágica se dispersando.
+
+⸻
+
+2. Ícone de Portfólio / Memórias
+
+Forma: um livro antigo aberto, com linhas finas e fechos decorativos.
+Animação: o livro se abre em dois frames suaves, e uma partícula dourada atravessa suas páginas como se fosse uma lembrança sendo despertada.
+Interação: quando o cursor passa, o livro emite um breve feixe de luz na diagonal, simulando reflexão.
+
+⸻
+
+3. Ícone de Termos / Informações
+
+Forma: um pergaminho com uma pena.
+Animação: o pergaminho se desenrola com um leve efeito de “bounce”, e a pena escreve uma linha de brilho sobre ele (efeito stroke animado).
+Interação: o brilho finaliza com um fade e uma micro-explosão de partículas brancas translúcidas.
+
+⸻
+
+4. Ícone de Preços / Presentes
+
+Forma: uma pequena caixa de presente envolta por um laço.
+Animação: a fita se amarra sozinha, e o laço faz um leve movimento de elasticidade ao final.
+Interação: o topo da caixa se ergue ligeiramente, e uma luz dourada escapa — controlada por gradiente radial em CSS animado.
+
+⸻
+
+5. Ícone de Contato / Convite
+
+Forma: um cristal flutuante dentro de um anel mágico.
+Animação: o cristal gira lentamente em 3D (transform: rotateY), e o anel pulsa em sincronia.
+Interação: um rastro de partículas segue o cursor, como se o cristal reagisse à presença do visitante.
+
+⸻
+
+🌌 ANIMAÇÕES AMBIENTAIS NOS ÍCONES
+
+Todos os ícones compartilham algumas animações sutis que tornam o site vivo mesmo quando o usuário não interage:
+	•	Brilho pulsante sincronizado: cada ícone emite um brilho muito sutil a cada 8 segundos, como se estivesse “respirando”.
+	•	Parallax microdinâmico: ao mover o cursor pela tela, os ícones se deslocam 1–2px em profundidade (efeito 3D leve).
+	•	Ruído óptico suave: texturas translúcidas animadas simulam a distorção de ar mágico ao redor.
+
+Esses efeitos dão uma sensação contínua de energia sem torná-los chamativos demais.
+
+⸻
+
+⚙️ TECNOLOGIA DE IMPLEMENTAÇÃO
+
+Formatos ideais:
+	•	SVG animado com @keyframes CSS para traçados e brilhos.
+	•	Lottie (JSON) para movimentos complexos de rotação, partículas e reflexos.
+
+Bibliotecas úteis:
+	•	GSAP (GreenSock) para suavizar as curvas de movimento (easeInOutSine, easeOutBack).
+	•	ScrollTrigger se quiser que os ícones ganhem vida conforme aparecem na tela.
+	•	Three.js (opcional) para dar profundidade 3D real, se o design for mais ambicioso.
+
+Performance:
+As animações devem rodar a 60fps, com tempos entre 1.2s e 2.5s, para parecerem naturais e não cansarem o olhar.
+
+⸻
+
+✨ INTERAÇÃO GLOBAL
+
+Quando o visitante entra no site, uma sequência coordenada ativa os ícones:
+	1.	Fade in do fundo.
+	2.	Ícones aparecem em ordem, cada um desenhado em traço (efeito “line drawing”).
+	3.	Todos completam suas animações e entram no estado “idle” (respiração luminosa).
+	4.	Ao passar o mouse, o brilho se intensifica e as microanimações reagem.
+
+Essa coreografia visual cria uma introdução elegante, lembrando a abertura de um grimório digital.
+
+⸻
+
+💡 EXEMPLO DE SEQUÊNCIA DE TEMPO (em ms)
+
+0–400ms: transição de fundo
+400–800ms: Ícone Início se desenha
+800–1200ms: Ícone Portfólio se abre
+1200–1600ms: Ícone Termos se desenrola
+1600–2000ms: Ícone Preços se amarra
+2000–2400ms: Ícone Contato acende
+
+O resultado é uma entrada cadenciada, fluida e cinematográfica — cada ícone “nasce” com sua própria personalidade.
