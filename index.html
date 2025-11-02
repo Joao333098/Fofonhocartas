@@ -1,15 +1,108 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>replit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Mágico - Ícones Animados</title>
   <link href="style.css" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
-  Hello world
+  <div class="magic-container">
+    <h1 class="title">Portal Mágico</h1>
+    
+    <div class="icons-wrapper">
+      <!-- Ícone 1: Início - Estrela Mágica -->
+      <div class="icon-container" data-icon="inicio">
+        <svg class="magic-icon" viewBox="0 0 100 100">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <radialGradient id="starGradient">
+              <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#FFA500;stop-opacity:0.6" />
+            </radialGradient>
+          </defs>
+          <circle class="magic-circle" cx="50" cy="50" r="35" fill="none" stroke="url(#starGradient)" stroke-width="2"/>
+          <path class="star" d="M50,20 L55,40 L75,40 L60,52 L65,72 L50,60 L35,72 L40,52 L25,40 L45,40 Z" fill="url(#starGradient)"/>
+        </svg>
+        <p class="icon-label">Início</p>
+      </div>
+
+      <!-- Ícone 2: Portfólio - Livro Mágico -->
+      <div class="icon-container" data-icon="portfolio">
+        <svg class="magic-icon" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="bookGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#9370DB;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#DDA0DD;stop-opacity:0.8" />
+            </linearGradient>
+          </defs>
+          <path class="book-left" d="M30,25 L30,75 L48,75 L48,25 Z" fill="url(#bookGradient)" stroke="#9370DB" stroke-width="1.5"/>
+          <path class="book-right" d="M52,25 L52,75 L70,75 L70,25 Z" fill="url(#bookGradient)" stroke="#9370DB" stroke-width="1.5"/>
+          <circle class="particle" cx="50" cy="50" r="2" fill="#FFD700"/>
+        </svg>
+        <p class="icon-label">Portfólio</p>
+      </div>
+
+      <!-- Ícone 3: Informações - Pergaminho -->
+      <div class="icon-container" data-icon="info">
+        <svg class="magic-icon" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="scrollGradient">
+              <stop offset="0%" style="stop-color:#E6E6FA;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#D8BFD8;stop-opacity:0.9" />
+            </linearGradient>
+          </defs>
+          <path class="scroll" d="M25,30 Q25,25 30,25 L70,25 Q75,25 75,30 L75,70 Q75,75 70,75 L30,75 Q25,75 25,70 Z" fill="url(#scrollGradient)" stroke="#9370DB" stroke-width="1.5"/>
+          <line class="quill-stroke" x1="35" y1="45" x2="65" y2="45" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <p class="icon-label">Informações</p>
+      </div>
+
+      <!-- Ícone 4: Presentes - Caixa Mágica -->
+      <div class="icon-container" data-icon="presentes">
+        <svg class="magic-icon" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="giftGradient">
+              <stop offset="0%" style="stop-color:#FF69B4;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#FFB6C1;stop-opacity:0.8" />
+            </linearGradient>
+          </defs>
+          <rect class="gift-box" x="30" y="40" width="40" height="35" fill="url(#giftGradient)" stroke="#FF1493" stroke-width="1.5"/>
+          <path class="ribbon" d="M30,40 L70,40 M50,25 L50,75" stroke="#FFD700" stroke-width="3"/>
+          <circle class="bow" cx="50" cy="40" r="5" fill="#FFD700"/>
+        </svg>
+        <p class="icon-label">Presentes</p>
+      </div>
+
+      <!-- Ícone 5: Contato - Cristal -->
+      <div class="icon-container" data-icon="contato">
+        <svg class="magic-icon" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="crystalGradient">
+              <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#4682B4;stop-opacity:0.7" />
+            </linearGradient>
+          </defs>
+          <ellipse class="magic-ring" cx="50" cy="50" rx="38" ry="38" fill="none" stroke="#87CEEB" stroke-width="2"/>
+          <path class="crystal" d="M50,25 L60,45 L55,65 L45,65 L40,45 Z" fill="url(#crystalGradient)" stroke="#4682B4" stroke-width="1.5"/>
+        </svg>
+        <p class="icon-label">Contato</p>
+      </div>
+    </div>
+
+    <!-- Partículas mágicas flutuantes -->
+    <canvas id="particlesCanvas"></canvas>
+  </div>
+
   <script src="script.js"></script>
 </body>
 

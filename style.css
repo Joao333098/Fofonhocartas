@@ -1,4 +1,239 @@
-html {
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
   height: 100%;
   width: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.magic-container {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: 3rem;
+  margin-bottom: 3rem;
+  background: linear-gradient(90deg, #FFD700, #87CEEB, #9370DB);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleGlow 3s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes titleGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); }
+  50% { filter: drop-shadow(0 0 25px rgba(135, 206, 235, 0.8)); }
+}
+
+.icons-wrapper {
+  display: flex;
+  gap: 2.5rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 2rem;
+}
+
+.icon-container {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.icon-container:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.magic-icon {
+  width: 120px;
+  height: 120px;
+  filter: drop-shadow(0 0 15px rgba(135, 206, 235, 0.4));
+  transition: filter 0.3s ease;
+}
+
+.icon-container:hover .magic-icon {
+  filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8));
+}
+
+.icon-label {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #87CEEB;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Animações do Ícone 1 - Início */
+.magic-circle {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: drawCircle 2s ease-out forwards, breathe 4s ease-in-out infinite 2s;
+}
+
+@keyframes drawCircle {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.star {
+  transform-origin: center;
+  animation: rotateStar 8s linear infinite 2s;
+}
+
+@keyframes rotateStar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Animações do Ícone 2 - Portfólio */
+.book-left {
+  transform-origin: right center;
+  animation: openBookLeft 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.5s;
+}
+
+.book-right {
+  transform-origin: left center;
+  animation: openBookRight 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.5s;
+}
+
+@keyframes openBookLeft {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-25deg); }
+}
+
+@keyframes openBookRight {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(25deg); }
+}
+
+.particle {
+  animation: particleFloat 3s ease-in-out infinite 2s;
+}
+
+@keyframes particleFloat {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(15px, -10px); opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate(30px, 0); opacity: 0; }
+}
+
+/* Animações do Ícone 3 - Informações */
+.scroll {
+  transform-origin: center;
+  animation: unrollScroll 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.8s;
+}
+
+@keyframes unrollScroll {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.quill-stroke {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: drawStroke 1.2s ease-out forwards 2.5s;
+}
+
+@keyframes drawStroke {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Animações do Ícone 4 - Presentes */
+.ribbon {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: tieRibbon 2s ease-out forwards 1.2s;
+}
+
+@keyframes tieRibbon {
+  to { stroke-dashoffset: 0; }
+}
+
+.bow {
+  transform-origin: center;
+  animation: bounceBow 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 3s;
+}
+
+@keyframes bounceBow {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.icon-container:hover .gift-box {
+  animation: liftLid 0.5s ease forwards;
+}
+
+@keyframes liftLid {
+  to { transform: translateY(-5px); }
+}
+
+/* Animações do Ícone 5 - Contato */
+.magic-ring {
+  animation: pulseRing 3s ease-in-out infinite 2s;
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.crystal {
+  transform-origin: center;
+  animation: rotateCrystal 6s linear infinite 2s;
+  transform-style: preserve-3d;
+}
+
+@keyframes rotateCrystal {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* Canvas de partículas */
+#particlesCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Efeitos de hover individuais */
+.icon-container[data-icon="inicio"]:hover .star {
+  animation: rotateStar 2s linear infinite, starBurst 0.6s ease-out;
+}
+
+@keyframes starBurst {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); filter: brightness(1.5); }
+  100% { transform: scale(1); }
+}
+
+.icon-container[data-icon="contato"]:hover .crystal {
+  filter: brightness(1.5);
+  animation: rotateCrystal 2s linear infinite;
 }
