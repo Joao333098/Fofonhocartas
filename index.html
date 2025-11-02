@@ -75,23 +75,41 @@
 
     <!-- Carta aberta com papel saindo -->
     <div class="opened-envelope" id="openedEnvelope">
-      <svg class="envelope-open" viewBox="0 0 300 200">
+      <svg class="envelope-open" viewBox="0 0 300 200" style="overflow: visible;">
+        <defs>
+          <linearGradient id="envelopeGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#A0522D;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#8B4513;stop-opacity:1" />
+          </linearGradient>
+          
+          <linearGradient id="flapGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#A0522D;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#8B4513;stop-opacity:1" />
+          </linearGradient>
+
+          <filter id="shadow2">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.5"/>
+          </filter>
+        </defs>
+
         <!-- Corpo da carta aberta -->
-        <rect x="20" y="60" width="260" height="120" rx="5" 
-              fill="url(#envelopeGradient)" stroke="#654321" stroke-width="2" filter="url(#shadow)"/>
-        <rect x="20" y="60" width="260" height="120" rx="5" fill="url(#paperTexture)" opacity="0.3"/>
+        <rect x="20" y="80" width="260" height="100" rx="5" 
+              fill="url(#envelopeGradient2)" stroke="#654321" stroke-width="2" filter="url(#shadow2)"/>
         
-        <!-- Tampa aberta -->
-        <path id="openFlap" class="envelope-flap-open" 
-              d="M 20,60 L 150,10 L 280,60 Z" 
-              fill="url(#flapGradient)" stroke="#654321" stroke-width="2"/>
-        
-        <!-- Selo na tampa aberta -->
-        <g transform="translate(150, 35)">
-          <circle r="25" fill="#DC143C" opacity="0.9"/>
-          <circle r="20" fill="#8B0000" opacity="0.8"/>
-          <path d="M 0,-15 L 5,-5 L 15,-5 L 7,2 L 10,12 L 0,5 L -10,12 L -7,2 L -15,-5 L -5,-5 Z" 
-                fill="#FFD700" opacity="0.9"/>
+        <!-- Tampa/Aba que vai abrir (inicialmente fechada) -->
+        <g id="flapGroup" style="transform-origin: 150px 80px;">
+          <path class="envelope-flap-open" 
+                d="M 20,80 L 150,20 L 280,80 Z" 
+                fill="url(#flapGradient2)" stroke="#654321" stroke-width="2" filter="url(#shadow2)"/>
+          
+          <!-- Selo na tampa -->
+          <g transform="translate(150, 50)">
+            <circle r="25" fill="#DC143C" opacity="0.9" filter="url(#shadow2)"/>
+            <circle r="20" fill="#8B0000" opacity="0.8"/>
+            <path d="M 0,-15 L 5,-5 L 15,-5 L 7,2 L 10,12 L 0,5 L -10,12 L -7,2 L -15,-5 L -5,-5 Z" 
+                  fill="#FFD700" opacity="0.9"/>
+          </g>
         </g>
       </svg>
 

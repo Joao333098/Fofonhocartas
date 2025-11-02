@@ -154,6 +154,14 @@ class EnvelopeController {
       this.envelopeContainer.style.display = 'none';
       this.openedEnvelope.classList.add('active');
 
+      // Animar a aba abrindo
+      setTimeout(() => {
+        const flapGroup = document.getElementById('flapGroup');
+        if (flapGroup) {
+          flapGroup.classList.add('open');
+        }
+      }, 100);
+
       // Partículas ao redor do papel
       setTimeout(() => {
         this.createPaperParticles();

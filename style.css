@@ -137,9 +137,13 @@ body {
   filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.7));
 }
 
-.envelope-flap-open {
-  transform-origin: center top;
-  animation: openFlap 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+#flapGroup {
+  transform-origin: 150px 80px;
+  transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+#flapGroup.open {
+  transform: rotateX(-180deg);
 }
 
 @keyframes openFlap {
