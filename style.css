@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -349,3 +348,131 @@ body {
     transform: scale(0.8) translateY(-50px);
   }
 }
+
+/* JavaScript for particles (assuming this is part of the original code) */
+class Particle {
+  constructor(x, y, radius, color, dx, dy, canvas) {
+    this.x = x;
+    this.y = y;
+    this.radius = radius;
+    this.color = color;
+    this.dx = dx;
+    this.dy = dy;
+    this.canvas = canvas;
+    this.opacity = Math.random() * 0.5 + 0.5; // Initial opacity between 0.5 and 1
+  }
+
+  draw() {
+    this.canvas.ctx.beginPath();
+    this.canvas.ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+    this.canvas.ctx.fillStyle = `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, ${this.opacity})`;
+    this.canvas.ctx.fill();
+    this.canvas.ctx.closePath();
+  }
+
+  update() {
+    this.x += this.dx;
+    this.y += this.dy;
+
+    // Bounce off walls
+    if (this.x + this.radius > this.canvas.width || this.x - this.radius < 0) {
+      this.dx = -this.dx;
+    }
+    if (this.y + this.radius > this.canvas.height || this.y - this.radius < 0) {
+      this.dy = -this.dy;
+    }
+
+    // Fade out effect
+    this.opacity -= 0.005;
+    if (this.opacity < 0) {
+      this.opacity = 0;
+    }
+
+    this.draw();
+  }
+}
+
+class Particles {
+  constructor(canvasId) {
+    this.canvas = document.getElementById(canvasId);
+    this.ctx = this.canvas.getContext('2d');
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+    this.particles = [];
+    this.particleCount = 150; // Reduced particle count
+
+    // Colors for particles
+    this.colors = [
+      { r: 255, g: 215, b: 0 }, // Gold
+      { r: 255, g: 105, b: 180 }, // Hot Pink
+      { r: 135, g: 206, b: 250 } // Sky Blue
+    ];
+
+    window.addEventListener('resize', () => {
+      this.canvas.width = window.innerWidth;
+      this.canvas.height = window.innerHeight;
+    });
+  }
+
+  createParticles() {
+    for (let i = 0; i < this.particleCount; i++) {
+      const radius = Math.random() * 1.5 + 1;
+      const x = Math.random() * this.canvas.width;
+      const y = Math.random() * this.canvas.height;
+      const color = this.colors[Math.floor(Math.random() * this.colors.length)];
+      const dx = (Math.random() - 0.5) * 2; // Speed between -1 and 1
+      const dy = (Math.random() - 0.5) * 2; // Speed between -1 and 1
+      this.particles.push(new Particle(x, y, radius, color, dx, dy, this));
+    }
+  }
+
+  animate() {
+    this.ctx.fillStyle = 'rgba(15, 12, 41, 0.3)';
+    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+    this.particles.forEach((particle, index) => {
+      particle.update();
+      // Remove particles that have faded out
+      if (particle.opacity <= 0) {
+        this.particles.splice(index, 1);
+      }
+    });
+
+    // Add new particles if the count is low
+    while (this.particles.length < this.particleCount) {
+        const radius = Math.random() * 1.5 + 1;
+        const x = Math.random() * this.canvas.width;
+        const y = Math.random() * this.canvas.height;
+        const color = this.colors[Math.floor(Math.random() * this.colors.length)];
+        const dx = (Math.random() - 0.5) * 2;
+        const dy = (Math.random() - 0.5) * 2;
+        this.particles.push(new Particle(x, y, radius, color, dx, dy, this));
+    }
+
+    requestAnimationFrame(this.animate.bind(this));
+  }
+
+  start() {
+    this.createParticles();
+    this.animate();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const particlesInstance = new Particles('particlesCanvas');
+  particlesInstance.start();
+
+  const envelopeContainer = document.querySelector('.envelope-container');
+  const openedEnvelope = document.querySelector('.opened-envelope');
+  const envelopeFlap = document.querySelector('.envelope-open');
+
+  envelopeContainer.addEventListener('click', () => {
+    envelopeContainer.classList.add('hidden');
+    openedEnvelope.classList.add('active');
+    
+    // Trigger flap animation after a short delay to ensure it's displayed
+    setTimeout(() => {
+      envelopeFlap.classList.add('envelope-flap-open');
+    }, 100); 
+  });
+});

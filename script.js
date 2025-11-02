@@ -89,7 +89,7 @@ class MagicParticleSystem {
 
   ambientParticles() {
     setInterval(() => {
-      if (this.particles.length < 80) {
+      if (this.particles.length < 10) {
         const x = Math.random() * this.canvas.width;
         const y = this.canvas.height + 10;
         const particle = new MagicParticle(x, y);
@@ -98,7 +98,7 @@ class MagicParticleSystem {
         particle.decay = 0.005;
         this.particles.push(particle);
       }
-    }, 150);
+    }, 500);
   }
 
   animate() {
@@ -144,7 +144,7 @@ class EnvelopeController {
     const rect = this.envelopeContainer.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
-    particleSystem.createExplosion(centerX, centerY, 60);
+    particleSystem.createExplosion(centerX, centerY, 20);
 
     // Esconder carta fechada
     this.envelopeContainer.classList.add('hidden');
