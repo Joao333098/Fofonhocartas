@@ -32,6 +32,10 @@ body {
   cursor: pointer;
   transition: transform 0.3s ease;
   animation: floatEnvelope 3s ease-in-out infinite;
+  opacity: 1;
+  transform: scale(1);
+  z-index: 100;
+  position: relative;
 }
 
 @keyframes floatEnvelope {
@@ -339,13 +343,15 @@ body {
 
 /* Estados de transição */
 .envelope-container.hidden {
-  animation: fadeOut 0.8s ease-out forwards;
+  opacity: 0;
+  transform: scale(0.8) translateY(-50px);
+  pointer-events: none;
 }
 
 @keyframes fadeOut {
   to {
     opacity: 0;
-    transform: scale(0.8) translateY(-50px);
+    transform: scale(0.8) translateY(-50pxx);
   }
 }
 

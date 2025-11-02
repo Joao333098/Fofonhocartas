@@ -188,15 +188,4 @@ let envelopeController;
 document.addEventListener('DOMContentLoaded', () => {
   particleSystem = new MagicParticleSystem();
   envelopeController = new EnvelopeController();
-
-  // Animação inicial de entrada
-  const envelopeContainer = document.getElementById('envelopeContainer');
-  envelopeContainer.style.opacity = '0';
-  envelopeContainer.style.transform = 'scale(0.5)';
-
-  setTimeout(() => {
-    envelopeContainer.style.transition = 'opacity 1s ease, transform 1s cubic-bezier(0.34, 1.56, 0.64, 1)';
-    envelopeContainer.style.opacity = '1';
-    envelopeContainer.style.transform = 'scale(1)';
-  }, 300);
 });
