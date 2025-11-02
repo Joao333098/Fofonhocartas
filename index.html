@@ -5,101 +5,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Mágico - Ícones Animados</title>
+  <title>Carta Mágica</title>
   <link href="style.css" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
-  <div class="magic-container">
-    <h1 class="title">Portal Mágico</h1>
-    
-    <div class="icons-wrapper">
-      <!-- Ícone 1: Início - Estrela Mágica -->
-      <div class="icon-container" data-icon="inicio">
-        <svg class="magic-icon" viewBox="0 0 100 100">
-          <defs>
-            <filter id="glow">
-              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-              <feMerge>
-                <feMergeNode in="coloredBlur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-            <radialGradient id="starGradient">
-              <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
-              <stop offset="100%" style="stop-color:#FFA500;stop-opacity:0.6" />
-            </radialGradient>
-          </defs>
-          <circle class="magic-circle" cx="50" cy="50" r="35" fill="none" stroke="url(#starGradient)" stroke-width="2"/>
-          <path class="star" d="M50,20 L55,40 L75,40 L60,52 L65,72 L50,60 L35,72 L40,52 L25,40 L45,40 Z" fill="url(#starGradient)"/>
-        </svg>
-        <p class="icon-label">Início</p>
-      </div>
+  <div class="scene">
+    <!-- Carta fechada -->
+    <div class="envelope-container" id="envelopeContainer">
+      <svg class="envelope" viewBox="0 0 300 200">
+        <defs>
+          <!-- Gradientes para a carta -->
+          <linearGradient id="envelopeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#A0522D;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#8B4513;stop-opacity:1" />
+          </linearGradient>
+          
+          <linearGradient id="flapGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#A0522D;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#8B4513;stop-opacity:1" />
+          </linearGradient>
 
-      <!-- Ícone 2: Portfólio - Livro Mágico -->
-      <div class="icon-container" data-icon="portfolio">
-        <svg class="magic-icon" viewBox="0 0 100 100">
-          <defs>
-            <linearGradient id="bookGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color:#9370DB;stop-opacity:1" />
-              <stop offset="100%" style="stop-color:#DDA0DD;stop-opacity:0.8" />
-            </linearGradient>
-          </defs>
-          <path class="book-left" d="M30,25 L30,75 L48,75 L48,25 Z" fill="url(#bookGradient)" stroke="#9370DB" stroke-width="1.5"/>
-          <path class="book-right" d="M52,25 L52,75 L70,75 L70,25 Z" fill="url(#bookGradient)" stroke="#9370DB" stroke-width="1.5"/>
-          <circle class="particle" cx="50" cy="50" r="2" fill="#FFD700"/>
-        </svg>
-        <p class="icon-label">Portfólio</p>
-      </div>
+          <filter id="shadow">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.5"/>
+          </filter>
 
-      <!-- Ícone 3: Informações - Pergaminho -->
-      <div class="icon-container" data-icon="info">
-        <svg class="magic-icon" viewBox="0 0 100 100">
-          <defs>
-            <linearGradient id="scrollGradient">
-              <stop offset="0%" style="stop-color:#E6E6FA;stop-opacity:1" />
-              <stop offset="100%" style="stop-color:#D8BFD8;stop-opacity:0.9" />
-            </linearGradient>
-          </defs>
-          <path class="scroll" d="M25,30 Q25,25 30,25 L70,25 Q75,25 75,30 L75,70 Q75,75 70,75 L30,75 Q25,75 25,70 Z" fill="url(#scrollGradient)" stroke="#9370DB" stroke-width="1.5"/>
-          <line class="quill-stroke" x1="35" y1="45" x2="65" y2="45" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <p class="icon-label">Informações</p>
-      </div>
+          <pattern id="paperTexture" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.5" fill="rgba(139,69,19,0.1)"/>
+            <circle cx="12" cy="8" r="0.5" fill="rgba(139,69,19,0.1)"/>
+            <circle cx="6" cy="15" r="0.5" fill="rgba(139,69,19,0.1)"/>
+          </pattern>
+        </defs>
 
-      <!-- Ícone 4: Presentes - Caixa Mágica -->
-      <div class="icon-container" data-icon="presentes">
-        <svg class="magic-icon" viewBox="0 0 100 100">
-          <defs>
-            <linearGradient id="giftGradient">
-              <stop offset="0%" style="stop-color:#FF69B4;stop-opacity:1" />
-              <stop offset="100%" style="stop-color:#FFB6C1;stop-opacity:0.8" />
-            </linearGradient>
-          </defs>
-          <rect class="gift-box" x="30" y="40" width="40" height="35" fill="url(#giftGradient)" stroke="#FF1493" stroke-width="1.5"/>
-          <path class="ribbon" d="M30,40 L70,40 M50,25 L50,75" stroke="#FFD700" stroke-width="3"/>
-          <circle class="bow" cx="50" cy="40" r="5" fill="#FFD700"/>
-        </svg>
-        <p class="icon-label">Presentes</p>
-      </div>
+        <!-- Corpo da carta -->
+        <rect class="envelope-body" x="20" y="40" width="260" height="140" rx="5" 
+              fill="url(#envelopeGradient)" stroke="#654321" stroke-width="2" filter="url(#shadow)"/>
+        
+        <!-- Textura -->
+        <rect x="20" y="40" width="260" height="140" rx="5" fill="url(#paperTexture)" opacity="0.3"/>
+        
+        <!-- Decorações da carta -->
+        <line x1="30" y1="50" x2="270" y2="50" stroke="#654321" stroke-width="1" opacity="0.3"/>
+        <line x1="30" y1="170" x2="270" y2="170" stroke="#654321" stroke-width="1" opacity="0.3"/>
+        
+        <!-- Tampa da carta (aba triangular) -->
+        <path id="envelopeFlap" class="envelope-flap" 
+              d="M 20,40 L 150,120 L 280,40 Z" 
+              fill="url(#flapGradient)" stroke="#654321" stroke-width="2"/>
+        
+        <!-- Selo/adesivo mágico -->
+        <g class="wax-seal">
+          <circle cx="220" cy="100" r="25" fill="#DC143C" opacity="0.9" filter="url(#shadow)"/>
+          <circle cx="220" cy="100" r="20" fill="#8B0000" opacity="0.8"/>
+          <path d="M 220,85 L 225,95 L 235,95 L 227,102 L 230,112 L 220,105 L 210,112 L 213,102 L 205,95 L 215,95 Z" 
+                fill="#FFD700" opacity="0.9"/>
+          <circle cx="220" cy="100" r="8" fill="none" stroke="#FFD700" stroke-width="1" opacity="0.6"/>
+        </g>
 
-      <!-- Ícone 5: Contato - Cristal -->
-      <div class="icon-container" data-icon="contato">
-        <svg class="magic-icon" viewBox="0 0 100 100">
-          <defs>
-            <linearGradient id="crystalGradient">
-              <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
-              <stop offset="100%" style="stop-color:#4682B4;stop-opacity:0.7" />
-            </linearGradient>
-          </defs>
-          <ellipse class="magic-ring" cx="50" cy="50" rx="38" ry="38" fill="none" stroke="#87CEEB" stroke-width="2"/>
-          <path class="crystal" d="M50,25 L60,45 L55,65 L45,65 L40,45 Z" fill="url(#crystalGradient)" stroke="#4682B4" stroke-width="1.5"/>
-        </svg>
-        <p class="icon-label">Contato</p>
+        <!-- Brilhos mágicos -->
+        <circle class="sparkle sparkle-1" cx="50" cy="60" r="2" fill="#FFD700" opacity="0"/>
+        <circle class="sparkle sparkle-2" cx="250" cy="70" r="2" fill="#87CEEB" opacity="0"/>
+        <circle class="sparkle sparkle-3" cx="70" cy="150" r="2" fill="#FFD700" opacity="0"/>
+        <circle class="sparkle sparkle-4" cx="260" cy="140" r="2" fill="#87CEEB" opacity="0"/>
+      </svg>
+
+      <p class="envelope-hint">Clique para abrir a carta mágica</p>
+    </div>
+
+    <!-- Carta aberta com papel saindo -->
+    <div class="opened-envelope" id="openedEnvelope">
+      <svg class="envelope-open" viewBox="0 0 300 200">
+        <!-- Corpo da carta aberta -->
+        <rect x="20" y="60" width="260" height="120" rx="5" 
+              fill="url(#envelopeGradient)" stroke="#654321" stroke-width="2" filter="url(#shadow)"/>
+        <rect x="20" y="60" width="260" height="120" rx="5" fill="url(#paperTexture)" opacity="0.3"/>
+        
+        <!-- Tampa aberta -->
+        <path id="openFlap" class="envelope-flap-open" 
+              d="M 20,60 L 150,10 L 280,60 Z" 
+              fill="url(#flapGradient)" stroke="#654321" stroke-width="2"/>
+        
+        <!-- Selo na tampa aberta -->
+        <g transform="translate(150, 35)">
+          <circle r="25" fill="#DC143C" opacity="0.9"/>
+          <circle r="20" fill="#8B0000" opacity="0.8"/>
+          <path d="M 0,-15 L 5,-5 L 15,-5 L 7,2 L 10,12 L 0,5 L -10,12 L -7,2 L -15,-5 L -5,-5 Z" 
+                fill="#FFD700" opacity="0.9"/>
+        </g>
+      </svg>
+
+      <!-- Papel saindo -->
+      <div class="letter-paper" id="letterPaper">
+        <div class="paper-content">
+          <h1 class="paper-title">✨ Mensagem Mágica ✨</h1>
+          
+          <div class="paper-text">
+            <p class="greeting">Querido Visitante,</p>
+            
+            <p>Você foi convidado a explorar um mundo de magia e mistérios.</p>
+            
+            <p>Esta carta é apenas o começo de uma jornada extraordinária onde cada clique revela novos segredos e cada movimento traz uma pitada de encantamento.</p>
+            
+            <p>Prepare-se para descobrir portais escondidos, feitiços ancestrais e tesouros de conhecimento que aguardam por você.</p>
+            
+            <p class="signature">Com carinho mágico,<br><span class="signature-name">O Portal Encantado</span></p>
+          </div>
+
+          <div class="paper-decorations">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+          </div>
+
+          <div class="magical-symbols">
+            <span class="symbol">✦</span>
+            <span class="symbol">❋</span>
+            <span class="symbol">✦</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Partículas mágicas flutuantes -->
+    <!-- Partículas mágicas -->
     <canvas id="particlesCanvas"></canvas>
   </div>
 

@@ -9,209 +9,325 @@ html, body {
   height: 100%;
   width: 100%;
   overflow: hidden;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Georgia', serif;
 }
 
 body {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  color: #fff;
+  background: radial-gradient(ellipse at center, #0f0c29 0%, #302b63 50%, #24243e 100%);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.magic-container {
-  text-align: center;
+.scene {
   position: relative;
-  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.title {
-  font-size: 3rem;
-  margin-bottom: 3rem;
-  background: linear-gradient(90deg, #FFD700, #87CEEB, #9370DB);
+/* ==================== CARTA FECHADA ==================== */
+.envelope-container {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  animation: floatEnvelope 3s ease-in-out infinite;
+}
+
+@keyframes floatEnvelope {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.envelope-container:hover {
+  transform: scale(1.05) translateY(-10px);
+}
+
+.envelope {
+  width: 350px;
+  height: auto;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+.envelope-hint {
+  text-align: center;
+  color: #FFD700;
+  font-size: 1.1rem;
+  margin-top: 2rem;
+  letter-spacing: 2px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Animação dos brilhos */
+.sparkle {
+  animation: sparkleEffect 2s ease-in-out infinite;
+}
+
+.sparkle-1 { animation-delay: 0s; }
+.sparkle-2 { animation-delay: 0.5s; }
+.sparkle-3 { animation-delay: 1s; }
+.sparkle-4 { animation-delay: 1.5s; }
+
+@keyframes sparkleEffect {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* Selo com brilho pulsante */
+.wax-seal {
+  animation: sealGlow 2s ease-in-out infinite;
+}
+
+@keyframes sealGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 5px #DC143C);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px #FFD700);
+  }
+}
+
+/* ==================== CARTA ABERTA ==================== */
+.opened-envelope {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.opened-envelope.active {
+  display: block;
+}
+
+.envelope-open {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  height: auto;
+  filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.7));
+}
+
+.envelope-flap-open {
+  transform-origin: center top;
+  animation: openFlap 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes openFlap {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+/* ==================== PAPEL DA CARTA ==================== */
+.letter-paper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 100%);
+  width: 500px;
+  max-width: 90vw;
+  background: linear-gradient(135deg, #FFF8DC 0%, #FAEBD7 100%);
+  border-radius: 10px;
+  box-shadow: 
+    0 15px 50px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(139, 69, 19, 0.1);
+  opacity: 0;
+  animation: slidePaper 2s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s forwards;
+}
+
+@keyframes slidePaper {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.paper-content {
+  padding: 3rem 2.5rem;
+  position: relative;
+  background: 
+    repeating-linear-gradient(
+      transparent,
+      transparent 30px,
+      rgba(139, 69, 19, 0.05) 30px,
+      rgba(139, 69, 19, 0.05) 31px
+    );
+}
+
+.paper-title {
+  text-align: center;
+  color: #8B4513;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  animation: fadeInText 1s ease-out 2.5s both;
+}
+
+.paper-text {
+  color: #654321;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  animation: fadeInText 1s ease-out 2.8s both;
+}
+
+.greeting {
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  color: #8B4513;
+}
+
+.paper-text p {
+  margin-bottom: 1.2rem;
+  text-align: justify;
+}
+
+.signature {
+  margin-top: 2rem;
+  text-align: right;
+  font-style: italic;
+  color: #8B4513;
+}
+
+.signature-name {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #8B4513, #D4AF37);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: titleGlow 3s ease-in-out infinite;
-  text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
 }
 
-@keyframes titleGlow {
-  0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); }
-  50% { filter: drop-shadow(0 0 25px rgba(135, 206, 235, 0.8)); }
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.icons-wrapper {
+/* Decorações dos cantos */
+.paper-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.corner-decoration {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(139, 69, 19, 0.3);
+}
+
+.top-left {
+  top: 20px;
+  left: 20px;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 8px 0 0 0;
+}
+
+.top-right {
+  top: 20px;
+  right: 20px;
+  border-left: none;
+  border-bottom: none;
+  border-radius: 0 8px 0 0;
+}
+
+.bottom-left {
+  bottom: 20px;
+  left: 20px;
+  border-right: none;
+  border-top: none;
+  border-radius: 0 0 0 8px;
+}
+
+.bottom-right {
+  bottom: 20px;
+  right: 20px;
+  border-left: none;
+  border-top: none;
+  border-radius: 0 0 8px 0;
+}
+
+/* Símbolos mágicos */
+.magical-symbols {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  gap: 2.5rem;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 2rem;
+  gap: 2rem;
+  animation: fadeInText 1s ease-out 3.2s both;
 }
 
-.icon-container {
-  position: relative;
-  cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+.symbol {
+  font-size: 1.5rem;
+  color: #D4AF37;
+  animation: rotateSymbol 4s linear infinite;
 }
 
-.icon-container:hover {
-  transform: translateY(-10px) scale(1.05);
+.symbol:nth-child(2) {
+  animation-delay: 0.5s;
 }
 
-.magic-icon {
-  width: 120px;
-  height: 120px;
-  filter: drop-shadow(0 0 15px rgba(135, 206, 235, 0.4));
-  transition: filter 0.3s ease;
+.symbol:nth-child(3) {
+  animation-delay: 1s;
 }
 
-.icon-container:hover .magic-icon {
-  filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8));
+@keyframes rotateSymbol {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.icon-label {
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  color: #87CEEB;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-/* Animações do Ícone 1 - Início */
-.magic-circle {
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
-  animation: drawCircle 2s ease-out forwards, breathe 4s ease-in-out infinite 2s;
-}
-
-@keyframes drawCircle {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes breathe {
-  0%, 100% { opacity: 0.7; }
-  50% { opacity: 1; }
-}
-
-.star {
-  transform-origin: center;
-  animation: rotateStar 8s linear infinite 2s;
-}
-
-@keyframes rotateStar {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Animações do Ícone 2 - Portfólio */
-.book-left {
-  transform-origin: right center;
-  animation: openBookLeft 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.5s;
-}
-
-.book-right {
-  transform-origin: left center;
-  animation: openBookRight 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.5s;
-}
-
-@keyframes openBookLeft {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(-25deg); }
-}
-
-@keyframes openBookRight {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(25deg); }
-}
-
-.particle {
-  animation: particleFloat 3s ease-in-out infinite 2s;
-}
-
-@keyframes particleFloat {
-  0%, 100% { transform: translate(0, 0); opacity: 0; }
-  10% { opacity: 1; }
-  50% { transform: translate(15px, -10px); opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translate(30px, 0); opacity: 0; }
-}
-
-/* Animações do Ícone 3 - Informações */
-.scroll {
-  transform-origin: center;
-  animation: unrollScroll 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.8s;
-}
-
-@keyframes unrollScroll {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-}
-
-.quill-stroke {
-  stroke-dasharray: 30;
-  stroke-dashoffset: 30;
-  animation: drawStroke 1.2s ease-out forwards 2.5s;
-}
-
-@keyframes drawStroke {
-  to { stroke-dashoffset: 0; }
-}
-
-/* Animações do Ícone 4 - Presentes */
-.ribbon {
-  stroke-dasharray: 200;
-  stroke-dashoffset: 200;
-  animation: tieRibbon 2s ease-out forwards 1.2s;
-}
-
-@keyframes tieRibbon {
-  to { stroke-dashoffset: 0; }
-}
-
-.bow {
-  transform-origin: center;
-  animation: bounceBow 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 3s;
-}
-
-@keyframes bounceBow {
-  0% { transform: scale(0); }
-  50% { transform: scale(1.3); }
-  100% { transform: scale(1); }
-}
-
-.icon-container:hover .gift-box {
-  animation: liftLid 0.5s ease forwards;
-}
-
-@keyframes liftLid {
-  to { transform: translateY(-5px); }
-}
-
-/* Animações do Ícone 5 - Contato */
-.magic-ring {
-  animation: pulseRing 3s ease-in-out infinite 2s;
-}
-
-@keyframes pulseRing {
-  0%, 100% { transform: scale(1); opacity: 0.6; }
-  50% { transform: scale(1.1); opacity: 1; }
-}
-
-.crystal {
-  transform-origin: center;
-  animation: rotateCrystal 6s linear infinite 2s;
-  transform-style: preserve-3d;
-}
-
-@keyframes rotateCrystal {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
-}
-
-/* Canvas de partículas */
+/* ==================== CANVAS DE PARTÍCULAS ==================== */
 #particlesCanvas {
   position: fixed;
   top: 0;
@@ -219,21 +335,17 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 5;
 }
 
-/* Efeitos de hover individuais */
-.icon-container[data-icon="inicio"]:hover .star {
-  animation: rotateStar 2s linear infinite, starBurst 0.6s ease-out;
+/* Estados de transição */
+.envelope-container.hidden {
+  animation: fadeOut 0.8s ease-out forwards;
 }
 
-@keyframes starBurst {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.2); filter: brightness(1.5); }
-  100% { transform: scale(1); }
-}
-
-.icon-container[data-icon="contato"]:hover .crystal {
-  filter: brightness(1.5);
-  animation: rotateCrystal 2s linear infinite;
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.8) translateY(-50px);
+  }
 }
